@@ -1,0 +1,56 @@
+import api from './api';
+
+const productService = {
+  async getProducts(params = {}) {
+    const { data } = await api.get('/products', { params });
+    return data;
+  },
+
+  async getProduct(id) {
+    const { data } = await api.get(`/products/${id}`);
+    return data;
+  },
+
+  async createProduct(payload) {
+    const { data } = await api.post('/products', payload);
+    return data;
+  },
+
+  async updateProduct(id, payload) {
+    const { data } = await api.patch(`/products/${id}`, payload);
+    return data;
+  },
+
+  async deleteProduct(id) {
+    await api.delete(`/products/${id}`);
+  },
+
+  async bulkDelete(ids) {
+    await api.post('/products/bulk/delete', { ids });
+  },
+
+  async uploadImage(id, file) {
+    const form = new FormData();
+    form.append('image', file);
+    const { data } = await api.post(`/products/${id}/images`, form, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return data;
+  },
+
+  async deleteImage(productId, imageId) {
+    await api.delete(`/products/${productId}/images/${imageId}`);
+  },
+
+  async getCategories() {
+    const { data } = await api.get('/products/categories');
+    return data;
+  },
+
+  async adjustStock(id, { delta, reason }) {
+    const { data } = await api.post(`/products/${id}/stock`, { delta, reason });
+    return data;
+  },
+};
+
+export default productService;
