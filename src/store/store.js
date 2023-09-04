@@ -1,0 +1,25 @@
+import { configureStore } from '@reduxjs/toolkit';
+import authReducer      from './slices/authSlice';
+import ordersReducer    from './slices/ordersSlice';
+import productsReducer  from './slices/productsSlice';
+import dashboardReducer from './slices/dashboardSlice';
+
+export const store = configureStore({
+  reducer: {
+    auth:      authReducer,
+    orders:    ordersReducer,
+    products:  productsReducer,
+    dashboard: dashboardReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        // Ignore these action types (they may carry Date objects or Blobs)
+        ignoredActions: ['orders/exportCsv/fulfilled', 'auth/login/fulfilled'],
+        ignoredPaths: ['auth.user.lastLogin'],
+      },
+    }),
+  devTools: import.meta.env.DEV,
+});
+
+export default store;
