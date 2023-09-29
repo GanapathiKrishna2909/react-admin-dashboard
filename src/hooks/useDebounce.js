@@ -72,3 +72,5 @@ export function useThrottle(value, limit = 500) {
 }
 
 export default useDebounce;
+
+// Updated: 2023-09-29
