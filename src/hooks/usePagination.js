@@ -90,3 +90,5 @@ export function useClientPagination(data = [], pageSize = DEFAULT_PAGE_SIZE) {
 }
 
 export default usePagination;
+
+// Updated: 2023-10-17
